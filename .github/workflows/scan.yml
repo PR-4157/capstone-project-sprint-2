@@ -1,28 +1,27 @@
-name: Security Scan
+name: Container Security Scan
 
 on:
   push:
+    branches:
+      - main
 
 jobs:
-  scan:
+  trivy-scan:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build Image
-        run: docker build -t vulnerable-app:v1 .
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: Install Trivy
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y wget
-          wget https://github.com/aquasecurity/trivy/releases/latest/download/trivy_0.71.2_Linux-64bit.deb
-          sudo dpkg -i trivy_0.71.2_Linux-64bit.deb
+        uses: aquasecurity/trivy-action@master
 
-      - name: Security Scan
+      - name: Pull Image
+        run: docker pull nginx:latest
+
+      - name: Scan Image
         run: |
           trivy image \
             --severity HIGH,CRITICAL \
             --exit-code 1 \
-            vulnerable-app:v1
+            nginx:latest

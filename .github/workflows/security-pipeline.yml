@@ -1,0 +1,29 @@
+name: Security Scan
+
+on:
+  push:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Image
+        run: docker build -t vulnerable-app:v1 .
+
+      - name: Run Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: vulnerable-app:v1
+          severity: HIGH,CRITICAL
+          exit-code: 1
+          format: json
+          output: report.json
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: report.json
