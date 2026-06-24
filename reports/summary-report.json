@@ -1,0 +1,10 @@
+{
+    "nginx-report.json": {
+        "HIGH": 37,
+        "CRITICAL": 2
+    },
+    "trivy-fs-report.json": {
+        "HIGH": 0,
+        "CRITICAL": 0
+    }
+}
